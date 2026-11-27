@@ -1,0 +1,9 @@
+- name: my 1st playbook
+hosts: all
+task:
+  - name: print hostname
+    debug:
+      msg: "hello this is ansible 1st task"
+  -name:: print tiger
+   debug:
+     msg: "tiger"  
