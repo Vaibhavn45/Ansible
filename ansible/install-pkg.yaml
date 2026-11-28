@@ -1,0 +1,11 @@
+- name: install different packges
+  hosts: all
+  tasks:
+     -: install apache2
+       apt:
+         name: apache2
+         state: latest
+     - name: install httpd
+        yum:
+          name:httpd
+          state: latest    
