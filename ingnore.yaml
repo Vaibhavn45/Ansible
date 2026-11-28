@@ -6,10 +6,10 @@
       yum:
         name: httpd
         state: latest
-      ingnore_errors: true
+      ignore_errors: true
     - name: install apache2
       apt:
         name: apache2
         update_cache: yes
         state: latest
-      when: ansible_os_family == "Desbin"    
+      when: ansible_os_family == "Debian"    
