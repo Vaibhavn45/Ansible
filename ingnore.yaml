@@ -1,0 +1,14 @@
+- name: install different packges
+  hosts: all
+  become: true
+  tasks:
+    - name: install httpd
+      yum:
+        name: httpd
+        state: latest
+    - name: install apache2
+      apt:
+        name: apache2
+        update_cache: yes
+        state: latest
+      when: ansible_os_family == "Desbin"    
