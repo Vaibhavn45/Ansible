@@ -1,27 +1,45 @@
 
 - name: update index file in host machine
   hosts: all
-  #become: true
+  become: true
 
   tasks:
+
+    # 1. Install Apache
     - name: install apache2
       package:
         name: apache2
         state: present
 
+    # 2. Copy index file from local machine
     - name: copy index file from local
       copy:
         src: ./index.html
         dest: /var/www/html/index.html
-    
-    - name: add new line in the index file
+        
+
+    # 3. Replace old H1 line
+    - name: replace old line in index file
       lineinfile:
         path: /var/www/html/index.html
-        regexp: '^<h1>'
-        line: <h1> hello this is new line by line in file module</h1>
+        regexp: '^\s*<h1>.*</h1>'
+        line: '<h1>Hello this is updated application</h1>'
+        state: present
 
+    # 4. Add multiple lines
+    - name: add multiple lines in the index file
+      blockinfile:
+        path: /var/www/html/index.html
+        marker: "<!-- {mark} ANSIBLE MANAGED BLOCK -->"
+        block: |
+          <h2>Welcome to my application</h2>
+          <p>This application is created using Ansible</p>
+          <h3>Learning Linux and DevOps</h3>
+
+    # 5. Restart and enable Apache
     - name: restart service
       systemd:
         name: apache2
         state: restarted
         enabled: true
+
