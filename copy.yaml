@@ -1,0 +1,17 @@
+- name: update index file in host machine
+  hosts: all
+  tasks:
+    - name: install apache2
+      package:
+        name: apache2
+        update_cache: yes
+        state: present
+    - name: copy index file from local
+      copy:
+        src: index.html
+        dest: /var/www/html/index.html
+    - name: restart service
+      systemd:
+        name: apache2
+        state: restart
+        enabled: true
