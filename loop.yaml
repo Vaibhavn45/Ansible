@@ -8,7 +8,7 @@
       loop:
         - nginx
         - curl
-         - git
+        - git
     - name: place the result of the current item in the variable
       shell: echo "{{ item }}"
       loop:
