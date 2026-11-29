@@ -7,8 +7,8 @@
         state: present
       loop:
         - nginx
-        - git
         - curl
+         - git
     - name: place the result of the current item in the variable
       shell: echo "{{ item }}"
       loop:
