@@ -1,5 +1,8 @@
+
 - name: playbook to install multiple packages
   hosts: all
+  #become: true
+
   tasks:
     - name: Install required packages
       package:
@@ -9,10 +12,11 @@
         - nginx
         - curl
         - git
-    - name: place the result of the current item in the variable
+
+    - name: Place the result of the current item in the variable
       shell: echo "{{ item }}"
       loop:
         - one
         - two
-      changed-when: -task.result.stdout |= "one"
-    
+      register: task_result
+      changed_when: task_result.stdout != "one"
