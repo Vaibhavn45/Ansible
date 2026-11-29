@@ -1,14 +1,22 @@
-
-- name: My 1st Playbook
+---
+- name: Debug and register example
   hosts: all
-  vars:
-    animal: "tiger"
 
   tasks:
-    - name: Print animal
+    - name: Print lion
       debug:
-        msg: "{{ animal }}"
+        msg: "lion"
 
-    - name: Print animal2
+    - name: Print tiger
       debug:
-        msg: "{{ animal }}" 
+        msg: "tiger"
+
+    - name: Register output as variable
+      shell: hostname
+      register: hostnamevar
+
+    - name: Print hostname saved in hostnamevar
+      debug:
+        msg: "{{ hostnamevar.stdout }}"
+#global
+#local        
