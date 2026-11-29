@@ -11,8 +11,14 @@
 
     - name: copy index file from local
       copy:
-        src: index.html
+        src: ./index.html
         dest: /var/www/html/index.html
+    
+    - name: add new line in the index file
+      lineinfile:
+        path: /var/www/html/index.html
+        regexp: '^<h1>^'
+        line: <h1> hello this is new line by line in file module</h1>
 
     - name: restart service
       systemd:
