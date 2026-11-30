@@ -1,0 +1,16 @@
+- name: this file is for tag test
+  hosts: all
+  tasks:
+    - name: Print animal
+      debug:
+        msg: "lion"
+      tags:
+        - task1
+        - dev
+
+    - name: Print animal
+      debug:
+        msg: "tiger"
+      tags:
+        - task2
+        - preprod
